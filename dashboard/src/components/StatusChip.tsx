@@ -3,12 +3,12 @@ import type { LucideIcon } from 'lucide-react';
 export type StatusTone = 'water' | 'rain' | 'pump' | 'offline' | 'error' | 'neutral';
 
 const TONE_CLASSES: Record<StatusTone, string> = {
-  water: 'border-[#2878D0]/25 bg-[#2878D0]/8 text-[#2878D0]',
-  rain: 'border-[#5145CD]/25 bg-[#5145CD]/8 text-[#5145CD]',
-  pump: 'border-[#16A36A]/25 bg-[#16A36A]/8 text-[#16A36A]',
-  offline: 'border-[#E59A27]/30 bg-[#E59A27]/10 text-[#B47210]',
-  error: 'border-[#DC5353]/30 bg-[#DC5353]/10 text-[#DC5353]',
-  neutral: 'border-[#E5EAF2] bg-white text-[#687386]',
+  water: 'border-[#6045E8]/20 bg-[#6045E8]/10 text-[#6045E8]',
+  rain: 'border-[#7964F2]/25 bg-[#7964F2]/10 text-[#6045E8]',
+  pump: 'border-[#45B987]/25 bg-[#45B987]/12 text-[#2E8B63]',
+  offline: 'border-[#E5A05A]/30 bg-[#E5A05A]/15 text-[#B46B1E]',
+  error: 'border-[#E47777]/30 bg-[#E47777]/15 text-[#C44949]',
+  neutral: 'border-[#EAE9F2] bg-white text-[#85859A]',
 };
 
 export interface StatusChipProps {
@@ -20,7 +20,7 @@ export interface StatusChipProps {
 export function StatusChip({ label, tone = 'neutral', icon: Icon }: StatusChipProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${TONE_CLASSES[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${TONE_CLASSES[tone]}`}
     >
       {Icon ? (
         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

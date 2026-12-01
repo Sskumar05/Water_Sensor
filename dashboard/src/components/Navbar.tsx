@@ -1,4 +1,13 @@
-import { Droplets } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  Bell,
+  Cpu,
+  FileDown,
+  LayoutDashboard,
+  User,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 export type NavSectionId =
   | 'overview'
@@ -11,15 +20,16 @@ export type NavSectionId =
 export interface NavItem {
   readonly id: NavSectionId;
   readonly label: string;
+  readonly icon: LucideIcon;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'live-monitoring', label: 'Live Monitoring' },
-  { id: 'historical-analytics', label: 'Historical Analytics' },
-  { id: 'alerts-activity', label: 'Alerts & Activity' },
-  { id: 'device-health', label: 'Device Health' },
-  { id: 'reports', label: 'Reports' },
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'live-monitoring', label: 'Live Monitoring', icon: Activity },
+  { id: 'historical-analytics', label: 'Historical Analytics', icon: BarChart3 },
+  { id: 'alerts-activity', label: 'Alerts & Activity', icon: Bell },
+  { id: 'device-health', label: 'Device Health', icon: Cpu },
+  { id: 'reports', label: 'Reports', icon: FileDown },
 ];
 
 export interface NavbarProps {
@@ -31,42 +41,63 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   return (
     <nav
       aria-label="Dashboard sections"
-      className="sticky top-0 z-30 border-b border-[#E5EAF2] bg-white/95 backdrop-blur-sm"
+      className="relative z-40 shrink-0 border-b border-[#EAE9F2] bg-[#F3F2FC]/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pt-3 sm:px-6 md:flex-row md:items-center md:justify-between md:py-0 lg:px-8">
-        <div className="flex shrink-0 items-center gap-2.5 md:py-3.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5145CD] text-white">
-            <Droplets className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </span>
-          <div className="flex items-baseline gap-2">
-            <span className="text-xs font-bold tracking-wider uppercase text-[#172033]">
-              Infynux
-            </span>
-            <span className="hidden text-xs text-[#687386] sm:inline">
-              Rainwater Telemetry
-            </span>
-          </div>
+      <div className="flex w-full flex-col gap-2.5 px-4 py-1 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex shrink-0 items-center">
+          <img
+            src="/water-sensor-logo.png"
+            alt="Water Sensor — Smart Rainwater Monitor"
+            className="h-12 w-auto max-w-[200px] object-contain sm:h-14 sm:max-w-[230px] lg:h-20 lg:max-w-[370px]"
+          />
         </div>
 
-        <div className="flex max-w-full items-center gap-1 overflow-x-auto">
+        <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#191A30] p-1 shadow-sm">
           {NAV_ITEMS.map((item) => {
             const active = activeSection === item.id;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={active ? 'location' : undefined}
-                className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-3 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#5145CD]/30 ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[#7964F2]/50 ${
                   active
-                    ? 'border-[#5145CD] text-[#5145CD]'
-                    : 'border-transparent text-[#687386] hover:border-[#E5EAF2] hover:text-[#172033]'
+                    ? 'bg-gradient-to-r from-[#5140D8] to-[#7864F4] text-white shadow-sm'
+                    : 'text-[#85859A] hover:text-white'
                 }`}
               >
-                {item.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
               </button>
             );
           })}
+        </div>
+
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={() => onNavigate('alerts-activity')}
+            aria-label="Jump to Alerts & Activity"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE9F2] bg-white text-[#85859A] transition-colors hover:text-[#6045E8]"
+          >
+            <Bell className="h-4 w-4" aria-hidden="true" />
+          </button>
+          {/* <button
+            type="button"
+            onClick={() => onNavigate('device-health')}
+            aria-label="Jump to Device Health"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE9F2] bg-white text-[#85859A] transition-colors hover:text-[#6045E8]"
+          >
+            <Settings className="h-4 w-4" aria-hidden="true" />
+          </button> */}
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE9F2] bg-white text-[#24243A]"
+          >
+            <User className="h-4 w-4" />
+          </span>
         </div>
       </div>
     </nav>

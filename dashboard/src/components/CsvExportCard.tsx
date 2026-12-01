@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download } from 'lucide-react';
+import { Calendar, Download, FileDown } from 'lucide-react';
 import {
   EXPORT_PRESET_LABELS,
   downloadCsv,
@@ -81,39 +81,50 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
   return (
     <section
       aria-label="Downloadable CSV Reports"
-      className="rounded-xl border border-[#E5EAF2] bg-white p-6 shadow-[0_1px_3px_rgba(23,32,51,0.06),0_8px_20px_-6px_rgba(23,32,51,0.05)]"
+      className="rounded-[24px] border border-[#EAE9F2] bg-white p-6 shadow-[0_8px_24px_-6px_rgba(25,26,48,0.06)]"
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h2 className="text-sm font-semibold text-[#172033]">Downloadable CSV Reports</h2>
-          <p className="mt-0.5 text-xs text-[#687386]">
-            Export actual recorded readings (up to {MAX_EXPORT_ROWS.toLocaleString()} rows)
-          </p>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F1EFFB] text-[#6045E8]">
+            <FileDown className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#20203B]">Downloadable CSV Reports</h2>
+            <p className="mt-0.5 text-xs text-[#85849B]">
+              Export actual recorded readings (up to {MAX_EXPORT_ROWS.toLocaleString()} rows)
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label
               htmlFor="export-range"
-              className="block text-[11px] font-medium text-[#687386]"
+              className="block text-[11px] font-medium text-[#85849B]"
             >
               Date range
             </label>
-            <select
-              id="export-range"
-              value={preset}
-              onChange={(e) => {
-                setPreset(e.target.value as ExportRangePreset);
-                setFeedback(null);
-              }}
-              className="mt-1 rounded-lg border border-[#E5EAF2] bg-white px-3 py-2 text-xs text-[#172033] focus:border-[#5145CD] focus:outline-none focus:ring-2 focus:ring-[#5145CD]/20"
-            >
-              {PRESETS.map((p) => (
-                <option key={p} value={p}>
-                  {EXPORT_PRESET_LABELS[p]}
-                </option>
-              ))}
-            </select>
+            <div className="relative mt-1 flex items-center">
+              <Calendar
+                className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[#6045E8]"
+                aria-hidden="true"
+              />
+              <select
+                id="export-range"
+                value={preset}
+                onChange={(e) => {
+                  setPreset(e.target.value as ExportRangePreset);
+                  setFeedback(null);
+                }}
+                className="rounded-full border border-[#EAE9F2] bg-[#F1EFFB] py-2 pr-4 pl-9 text-xs font-semibold text-[#20203B] focus:border-[#6045E8] focus:outline-none focus:ring-2 focus:ring-[#6045E8]/20"
+              >
+                {PRESETS.map((p) => (
+                  <option key={p} value={p}>
+                    {EXPORT_PRESET_LABELS[p]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {preset === 'CUSTOM' ? (
@@ -121,7 +132,7 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
               <div>
                 <label
                   htmlFor="export-start"
-                  className="block text-[11px] font-medium text-[#687386]"
+                  className="block text-[11px] font-medium text-[#85849B]"
                 >
                   Start
                 </label>
@@ -130,13 +141,13 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
                   type="datetime-local"
                   value={customStart}
                   onChange={(e) => setCustomStart(e.target.value)}
-                  className="mt-1 rounded-lg border border-[#E5EAF2] bg-white px-3 py-1.5 text-xs text-[#172033] focus:border-[#5145CD] focus:outline-none focus:ring-2 focus:ring-[#5145CD]/20"
+                  className="mt-1 rounded-full border border-[#EAE9F2] bg-[#F1EFFB] px-4 py-1.5 text-xs text-[#20203B] focus:border-[#6045E8] focus:outline-none focus:ring-2 focus:ring-[#6045E8]/20"
                 />
               </div>
               <div>
                 <label
                   htmlFor="export-end"
-                  className="block text-[11px] font-medium text-[#687386]"
+                  className="block text-[11px] font-medium text-[#85849B]"
                 >
                   End
                 </label>
@@ -145,7 +156,7 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
                   type="datetime-local"
                   value={customEnd}
                   onChange={(e) => setCustomEnd(e.target.value)}
-                  className="mt-1 rounded-lg border border-[#E5EAF2] bg-white px-3 py-1.5 text-xs text-[#172033] focus:border-[#5145CD] focus:outline-none focus:ring-2 focus:ring-[#5145CD]/20"
+                  className="mt-1 rounded-full border border-[#EAE9F2] bg-[#F1EFFB] px-4 py-1.5 text-xs text-[#20203B] focus:border-[#6045E8] focus:outline-none focus:ring-2 focus:ring-[#6045E8]/20"
                 />
               </div>
             </>
@@ -155,7 +166,7 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
             type="button"
             disabled={exporting}
             onClick={() => void handleExport()}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#5145CD] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#4338B8] focus:outline-none focus:ring-2 focus:ring-[#5145CD]/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6045E8] to-[#7962F2] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-4px_rgba(96,69,232,0.45)] transition-opacity hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#6045E8]/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{exporting ? 'Exporting...' : 'Export CSV'}</span>
@@ -167,7 +178,7 @@ export function CsvExportCard({ deviceId }: CsvExportCardProps) {
         <p
           role={feedback.type === 'error' ? 'alert' : 'status'}
           className={`mt-3 text-xs ${
-            feedback.type === 'error' ? 'text-[#DC5353]' : 'text-[#687386]'
+            feedback.type === 'error' ? 'text-[#E47777]' : 'text-[#85849B]'
           }`}
         >
           {feedback.text}

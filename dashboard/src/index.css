@@ -9,8 +9,8 @@
 @layer base {
   html,
   body {
-    background-color: #ffffff;
-    color: #172033;
+    background-color: #f3f2fc;
+    color: #24243a;
     font-family: var(--font-sans);
   }
 }

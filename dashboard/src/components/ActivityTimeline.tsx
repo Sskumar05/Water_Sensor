@@ -1,25 +1,10 @@
 import { Activity, CloudRain, History, Info } from 'lucide-react';
 import { formatTimestamp } from '../lib/format';
-import type { TimelineEvent, TimelineEventKind } from '../types';
-import { StatusChip, type StatusTone } from './StatusChip';
+import type { AlertItem, TimelineEvent, TimelineEventKind } from '../types';
 
 export interface ActivityTimelineProps {
   events: readonly TimelineEvent[];
-}
-
-function eventTone(kind: TimelineEventKind): StatusTone {
-  switch (kind) {
-    case 'rain_detected':
-      return 'rain';
-    case 'rain_stopped':
-      return 'neutral';
-    case 'pump_started':
-      return 'pump';
-    case 'pump_stopped':
-      return 'neutral';
-    case 'status_changed':
-      return 'water';
-  }
+  selectedAlert: AlertItem | null;
 }
 
 function eventIcon(kind: TimelineEventKind) {
@@ -35,47 +20,67 @@ function eventIcon(kind: TimelineEventKind) {
   }
 }
 
-export function ActivityTimeline({ events }: ActivityTimelineProps) {
+export function ActivityTimeline({ events, selectedAlert }: ActivityTimelineProps) {
   return (
     <section
-      aria-label="System Activity Timeline"
-      className="flex h-full flex-col rounded-xl border border-[#E5EAF2] bg-white p-6 shadow-[0_1px_3px_rgba(23,32,51,0.06),0_8px_20px_-6px_rgba(23,32,51,0.05)]"
+      aria-label="Selected Activity and Timeline"
+      className="flex h-full flex-col rounded-[18px] bg-gradient-to-br from-[#5140D8] to-[#7864F4] p-5 text-white shadow-lg"
     >
-      <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E5EAF2] pb-3">
+      <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-[#2878D0]" aria-hidden="true" />
+          <History className="h-4 w-4 text-white/90" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-semibold text-[#172033]">
-              System Activity Timeline
+            <h2 className="text-sm font-semibold text-white">
+              {selectedAlert ? 'Selected Alert Details' : 'System Activity Timeline'}
             </h2>
-            <p className="text-xs text-[#687386]">
-              Recorded state transitions from recent readings
+            <p className="text-xs text-white/75">
+              {selectedAlert
+                ? formatTimestamp(selectedAlert.timestamp)
+                : 'Recorded state transitions from recent readings'}
             </p>
           </div>
         </div>
-        <StatusChip label={`${events.length} events`} tone="neutral" />
+        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white">
+          {events.length} events
+        </span>
       </div>
 
+      {selectedAlert ? (
+        <div className="mb-4 rounded-2xl border border-white/15 bg-white/12 p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-white/75">
+            {selectedAlert.title}
+          </p>
+          <p className="mt-1 text-sm font-semibold text-white">
+            {selectedAlert.description}
+          </p>
+        </div>
+      ) : null}
+
       {events.length === 0 ? (
-        <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-[#E5EAF2] bg-white px-4 py-6 text-center text-xs text-[#687386]">
+        <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-white/25 bg-white/10 px-4 py-8 text-center text-xs text-white/80">
           No state-change events recorded yet.
         </div>
       ) : (
-        <ol className="divide-y divide-[#E5EAF2]">
-          {events.map((ev) => {
+        <ol className="space-y-2.5">
+          {events.slice(0, 6).map((ev) => {
             const Icon = eventIcon(ev.kind);
             return (
               <li
                 key={ev.id}
-                className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-1.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <StatusChip label={ev.title} tone={eventTone(ev.kind)} icon={Icon} />
-                  <span className="text-xs text-[#172033]">{ev.description}</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15">
+                    <Icon className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-white">{ev.title}</p>
+                    <p className="text-[11px] text-white/80">{ev.description}</p>
+                  </div>
                 </div>
                 <time
                   dateTime={ev.timestamp}
-                  className="shrink-0 text-[11px] text-[#687386] tabular-nums"
+                  className="shrink-0 text-[11px] text-white/75 tabular-nums"
                 >
                   {formatTimestamp(ev.timestamp)}
                 </time>

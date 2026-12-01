@@ -12,7 +12,7 @@ export function RangeTabs({ value, onChange }: RangeTabsProps) {
     <div
       role="tablist"
       aria-label="Time range"
-      className="inline-flex rounded-lg border border-[#E5EAF2] bg-white p-0.5"
+      className="inline-flex rounded-full border border-[#EAE9F2] bg-white p-1 shadow-xs"
     >
       {KEYS.map((key) => {
         const active = value === key;
@@ -23,10 +23,10 @@ export function RangeTabs({ value, onChange }: RangeTabsProps) {
             role="tab"
             aria-selected={active}
             onClick={() => onChange(key)}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#5145CD]/30 ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-[#6045E8]/30 ${
               active
-                ? 'bg-[#5145CD] text-white'
-                : 'text-[#687386] hover:text-[#172033]'
+                ? 'bg-gradient-to-r from-[#5140D8] to-[#7864F4] text-white shadow-xs'
+                : 'text-[#85859A] hover:text-[#24243A]'
             }`}
           >
             {RANGE_CONFIG[key].label}
